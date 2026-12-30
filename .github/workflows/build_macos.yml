@@ -1,0 +1,54 @@
+name: Build macOS App
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'macos/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/build_macos.yml'
+
+jobs:
+  build-macos:
+    name: Build macOS Universal (.app)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Enable macOS desktop and fetch dependencies
+        run: |
+          flutter config --enable-macos-desktop
+          flutter pub get
+
+      - name: Build macOS release (Universal arm64 + x86_64)
+        run: flutter build macos --release
+
+      - name: Verify architecture and zip app bundle
+        run: |
+          RELEASE_DIR="build/macos/Build/Products/Release"
+          APP_PATH=$(find "$RELEASE_DIR" -maxdepth 1 -name "*.app" | head -n 1)
+          echo "Found app bundle: $APP_PATH"
+          APP_NAME=$(basename "$APP_PATH")
+          EXEC_NAME="${APP_NAME%.app}"
+          lipo -info "$APP_PATH/Contents/MacOS/$EXEC_NAME"
+          cd "$RELEASE_DIR"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_NAME" "$GITHUB_WORKSPACE/smarTrack-macOS.zip"
+
+      - name: Upload macOS app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smarTrack-macOS
+          path: smarTrack-macOS.zip
+          retention-days: 90
