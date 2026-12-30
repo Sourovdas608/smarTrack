@@ -2,6 +2,15 @@ name: Build macOS App
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'GitHub macOS runner'
+        type: choice
+        default: 'macos-15-intel'
+        options:
+          - macos-15-intel
+          - macos-15
+          - macos-latest
   push:
     branches: [main]
     paths:
@@ -14,7 +23,7 @@ on:
 jobs:
   build-macos:
     name: Build macOS Universal (.app)
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
 
     steps:
       - name: Checkout repository
