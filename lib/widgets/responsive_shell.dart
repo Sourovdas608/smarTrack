@@ -59,111 +59,117 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
                 minExtendedWidth: 224,
                 selectedIndex: _index,
                 onDestinationSelected: (next) => setState(() => _index = next),
-                leading: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    isExpanded ? 16 : 0,
-                    16,
-                    isExpanded ? 16 : 0,
-                    12,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: isExpanded
-                        ? CrossAxisAlignment.stretch
-                        : CrossAxisAlignment.center,
-                    children: [
-                      Row(
-                        mainAxisSize:
-                            isExpanded ? MainAxisSize.max : MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: scheme.primary,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(
-                              Icons.account_balance_wallet_rounded,
-                              size: 21,
-                              color: scheme.onPrimary,
-                            ),
-                          ),
-                          if (isExpanded) ...[
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    'smarTrack',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: -0.3,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  Text(
-                                    'Daily Expenses',
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      color: textSecondary,
-                                    ),
-                                  ),
-                                ],
+                leading: SizedBox(
+                  width: isExpanded ? 224 : 78,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      isExpanded ? 16 : 0,
+                      16,
+                      isExpanded ? 16 : 0,
+                      12,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: isExpanded
+                          ? CrossAxisAlignment.stretch
+                          : CrossAxisAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisSize:
+                              isExpanded ? MainAxisSize.max : MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: scheme.primary,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(
+                                Icons.account_balance_wallet_rounded,
+                                size: 21,
+                                color: scheme.onPrimary,
                               ),
                             ),
+                            if (isExpanded) ...[
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Text(
+                                      'smarTrack',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: -0.3,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    Text(
+                                      'Daily Expenses',
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        color: textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ],
-                        ],
-                      ),
-                      const SizedBox(height: 18),
-                      if (isExpanded)
-                        FilledButton.icon(
-                          onPressed: () => showExpenseEditor(context),
-                          icon: const Icon(Icons.add_rounded, size: 20),
-                          label: const Text('Add Expense'),
-                        )
-                      else
-                        FloatingActionButton.small(
-                          elevation: 0,
-                          tooltip: 'Add Expense',
-                          onPressed: () => showExpenseEditor(context),
-                          child: const Icon(Icons.add_rounded),
                         ),
-                    ],
+                        const SizedBox(height: 18),
+                        if (isExpanded)
+                          FilledButton.icon(
+                            onPressed: () => showExpenseEditor(context),
+                            icon: const Icon(Icons.add_rounded, size: 20),
+                            label: const Text('Add Expense'),
+                          )
+                        else
+                          FloatingActionButton.small(
+                            elevation: 0,
+                            tooltip: 'Add Expense',
+                            onPressed: () => showExpenseEditor(context),
+                            child: const Icon(Icons.add_rounded),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
                 trailing: Expanded(
                   child: Align(
                     alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        isExpanded ? 16 : 8,
-                        12,
-                        isExpanded ? 16 : 8,
-                        18,
-                      ),
-                      child: isExpanded
-                          ? _ExpandedJsonStatusPill(
-                              recordCount: controller.expenses.length,
-                              isSaving: controller.isSaving,
-                              onTap: () => setState(() => _index = 3),
-                            )
-                          : Tooltip(
-                              message: controller.isSaving
-                                  ? 'Saving JSON…'
-                                  : 'Local JSON (${controller.expenses.length})',
-                              child: IconButton(
-                                onPressed: () => setState(() => _index = 3),
-                                icon: Icon(
-                                  controller.isSaving
-                                      ? Icons.sync_rounded
-                                      : Icons.data_object_rounded,
-                                  color: scheme.primary,
+                    child: SizedBox(
+                      width: isExpanded ? 224 : 78,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          isExpanded ? 16 : 8,
+                          12,
+                          isExpanded ? 16 : 8,
+                          18,
+                        ),
+                        child: isExpanded
+                            ? _ExpandedJsonStatusPill(
+                                recordCount: controller.expenses.length,
+                                isSaving: controller.isSaving,
+                                onTap: () => setState(() => _index = 3),
+                              )
+                            : Tooltip(
+                                message: controller.isSaving
+                                    ? 'Saving JSON…'
+                                    : 'Local JSON (${controller.expenses.length})',
+                                child: IconButton(
+                                  onPressed: () => setState(() => _index = 3),
+                                  icon: Icon(
+                                    controller.isSaving
+                                        ? Icons.sync_rounded
+                                        : Icons.data_object_rounded,
+                                    color: scheme.primary,
+                                  ),
                                 ),
                               ),
-                            ),
+                      ),
                     ),
                   ),
                 ),
