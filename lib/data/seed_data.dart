@@ -1,0 +1,167 @@
+import '../models/expense.dart';
+
+List<Expense> buildSampleExpenses({DateTime? now}) {
+  final ref = now ?? DateTime.now();
+
+  DateTime at(int daysAgo, int hour, int minute) =>
+      DateTime(ref.year, ref.month, ref.day - daysAgo, hour, minute);
+
+  final items = <Expense>[
+    Expense(
+      id: 'sample-01',
+      title: 'Coffee & Croissant',
+      amount: 6.75,
+      category: ExpenseCategory.food,
+      date: at(0, 8, 40),
+      paymentMethod: PaymentMethod.card,
+      note: 'Morning cafe stop',
+    ),
+    Expense(
+      id: 'sample-02',
+      title: 'Metro Day Pass',
+      amount: 5.50,
+      category: ExpenseCategory.transport,
+      date: at(0, 9, 15),
+      paymentMethod: PaymentMethod.mobilePay,
+      note: 'Commute to downtown',
+    ),
+    Expense(
+      id: 'sample-03',
+      title: 'Lunch Bowl',
+      amount: 14.20,
+      category: ExpenseCategory.food,
+      date: at(0, 12, 50),
+      paymentMethod: PaymentMethod.card,
+    ),
+    Expense(
+      id: 'sample-04',
+      title: 'Fresh Market Groceries',
+      amount: 42.60,
+      category: ExpenseCategory.groceries,
+      date: at(1, 18, 25),
+      paymentMethod: PaymentMethod.card,
+      note: 'Fruit, eggs, bread, olive oil',
+    ),
+    Expense(
+      id: 'sample-05',
+      title: 'Pharmacy Vitamins',
+      amount: 18.40,
+      category: ExpenseCategory.health,
+      date: at(1, 16, 10),
+      paymentMethod: PaymentMethod.cash,
+    ),
+    Expense(
+      id: 'sample-06',
+      title: 'Electricity Bill',
+      amount: 64.00,
+      category: ExpenseCategory.bills,
+      date: at(2, 11, 5),
+      paymentMethod: PaymentMethod.bank,
+      note: 'Monthly home utility',
+    ),
+    Expense(
+      id: 'sample-07',
+      title: 'Cinema Tickets',
+      amount: 24.00,
+      category: ExpenseCategory.entertainment,
+      date: at(2, 19, 30),
+      paymentMethod: PaymentMethod.mobilePay,
+      note: 'Evening movie',
+    ),
+    Expense(
+      id: 'sample-08',
+      title: 'Ride Share Home',
+      amount: 13.80,
+      category: ExpenseCategory.transport,
+      date: at(3, 21, 15),
+      paymentMethod: PaymentMethod.card,
+    ),
+    Expense(
+      id: 'sample-09',
+      title: 'Dinner with Friends',
+      amount: 36.50,
+      category: ExpenseCategory.food,
+      date: at(3, 19, 45),
+      paymentMethod: PaymentMethod.card,
+      note: 'Split check at noodle bar',
+    ),
+    Expense(
+      id: 'sample-10',
+      title: 'Desk Lamp & Notebook',
+      amount: 31.90,
+      category: ExpenseCategory.shopping,
+      date: at(4, 14, 20),
+      paymentMethod: PaymentMethod.card,
+    ),
+    Expense(
+      id: 'sample-11',
+      title: 'Online Course Book',
+      amount: 22.00,
+      category: ExpenseCategory.education,
+      date: at(5, 10, 10),
+      paymentMethod: PaymentMethod.bank,
+      note: 'Flutter architecture guide',
+    ),
+    Expense(
+      id: 'sample-12',
+      title: 'Weekly Produce Box',
+      amount: 28.75,
+      category: ExpenseCategory.groceries,
+      date: at(6, 17, 5),
+      paymentMethod: PaymentMethod.cash,
+    ),
+    Expense(
+      id: 'sample-13',
+      title: 'Mobile Data Plan',
+      amount: 35.00,
+      category: ExpenseCategory.bills,
+      date: at(9, 9, 0),
+      paymentMethod: PaymentMethod.bank,
+      note: 'Recurring monthly bill',
+    ),
+    Expense(
+      id: 'sample-14',
+      title: 'Train Ticket',
+      amount: 48.00,
+      category: ExpenseCategory.travel,
+      date: at(12, 7, 45),
+      paymentMethod: PaymentMethod.card,
+      note: 'Weekend trip',
+    ),
+    Expense(
+      id: 'sample-15',
+      title: 'Coffee Beans',
+      amount: 16.50,
+      category: ExpenseCategory.groceries,
+      date: at(14, 15, 30),
+      paymentMethod: PaymentMethod.mobilePay,
+    ),
+    Expense(
+      id: 'sample-16',
+      title: 'Running Socks',
+      amount: 14.99,
+      category: ExpenseCategory.shopping,
+      date: at(34, 13, 10),
+      paymentMethod: PaymentMethod.card,
+    ),
+    Expense(
+      id: 'sample-17',
+      title: 'Home Internet',
+      amount: 49.00,
+      category: ExpenseCategory.bills,
+      date: at(36, 10, 0),
+      paymentMethod: PaymentMethod.bank,
+    ),
+    Expense(
+      id: 'sample-18',
+      title: 'Grocery Restock',
+      amount: 58.20,
+      category: ExpenseCategory.groceries,
+      date: at(40, 18, 0),
+      paymentMethod: PaymentMethod.card,
+    ),
+  ];
+
+  items.sort((a, b) => b.date.compareTo(a.date));
+  return items;
+}
